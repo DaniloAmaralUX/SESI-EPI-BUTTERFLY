@@ -1,0 +1,27 @@
+/* Status tokens — extensão semântica sobre o preset shadcn (b1dARepi3E). */
+/* Importado por index.css antes do bloco :root do preset, então estes tokens */
+/* podem ser ajustados aqui sem colidir com os tokens base do design system. */
+
+:root {
+  --status-ok: oklch(0.627 0.194 149.214);
+  --status-warning: oklch(0.769 0.188 70.08);
+  --status-danger: oklch(0.577 0.245 27.325);
+  --status-neutral: oklch(0.554 0.046 257.417);
+}
+
+.dark {
+  --status-ok: oklch(0.723 0.18 149.214);
+  --status-warning: oklch(0.828 0.189 84.429);
+  --status-danger: oklch(0.704 0.191 22.216);
+  --status-neutral: oklch(0.704 0.04 256.788);
+}
+
+@theme inline {
+  --font-inter: 'Inter', 'sans-serif';
+  --font-manrope: 'Manrope', 'sans-serif';
+
+  --color-status-ok: var(--status-ok);
+  --color-status-warning: var(--status-warning);
+  --color-status-danger: var(--status-danger);
+  --color-status-neutral: var(--status-neutral);
+}

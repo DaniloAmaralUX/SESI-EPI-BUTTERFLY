@@ -1,0 +1,81 @@
+'use client'
+
+import { useState } from 'react'
+import { AlertTriangle } from 'lucide-react'
+import { showSubmittedData } from '@/lib/show-submitted-data'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { ConfirmDialog } from '@/components/confirm-dialog'
+import { type User } from '../data/schema'
+
+type UserDeleteDialogProps = {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  currentRow: User
+}
+
+export function UsersDeleteDialog({
+  open,
+  onOpenChange,
+  currentRow,
+}: UserDeleteDialogProps) {
+  const [value, setValue] = useState('')
+
+  const handleDelete = () => {
+    if (value.trim() !== currentRow.username) return
+
+    onOpenChange(false)
+    showSubmittedData(currentRow, 'O usuário a seguir foi excluído:')
+  }
+
+  return (
+    <ConfirmDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      handleConfirm={handleDelete}
+      disabled={value.trim() !== currentRow.username}
+      title={
+        <span className='text-destructive'>
+          <AlertTriangle
+            className='me-1 inline-block stroke-destructive'
+            size={18}
+          />{' '}
+          Excluir usuário
+        </span>
+      }
+      desc={
+        <div className='space-y-4'>
+          <p className='mb-2'>
+            Confirmar exclusão de{' '}
+            <span className='font-bold'>{currentRow.username}</span>?
+            <br />
+            Esta ação remove permanentemente o usuário com cargo{' '}
+            <span className='font-bold'>
+              {currentRow.role.toUpperCase()}
+            </span>
+            . Não há desfazer.
+          </p>
+
+          <Label className='my-2'>
+            Usuário:
+            <Input
+              value={value}
+              onChange={(e) => setValue(e.target.value)}
+              placeholder='Digite o usuário para confirmar a exclusão.'
+            />
+          </Label>
+
+          <Alert variant='destructive'>
+            <AlertTitle>Atenção!</AlertTitle>
+            <AlertDescription>
+              Esta operação não pode ser revertida.
+            </AlertDescription>
+          </Alert>
+        </div>
+      }
+      confirmText='Excluir'
+      destructive
+    />
+  )
+}

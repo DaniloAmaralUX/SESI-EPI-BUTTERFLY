@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/node_modules/**)",
+      "Read(**/dist/**)",
+      "Read(**/.tanstack/**)",
+      "Read(**/pnpm-lock.yaml)",
+      "Read(**/routeTree.gen.ts)",
+      "Read(**/*.pdf)",
+      "Read(**/*.docx)"
+    ]
+  }
+}
